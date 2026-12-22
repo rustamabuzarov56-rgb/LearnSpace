@@ -1,7 +1,8 @@
 from django.urls import path
 from materials.apps import MaterialsConfig
 from rest_framework.routers import DefaultRouter
-from .views import CourseViewSet, LessonCreateAPIView, LessonListAPIView, LessonRetrieveAPIView, LessonUpdateAPIView
+from .views import (CourseViewSet, LessonCreateAPIView, LessonListAPIView,
+                    LessonRetrieveAPIView, LessonUpdateAPIView, LessonDestroyAPIView)
 
 app_name = MaterialsConfig.name
 
@@ -15,5 +16,5 @@ urlpatterns = [
     path('lesson/', LessonListAPIView.as_view(), name='lesson_list'),
     path('lesson/<int:pk>/', LessonRetrieveAPIView.as_view(), name='lesson_get'),
     path('lesson/update/<int:pk>/', LessonUpdateAPIView.as_view(), name='lesson_update'),
-    path('lesson/delete/<int:pk>/', LessonUpdateAPIView.as_view(), name='lesson_delete'),
+    path('lesson/delete/<int:pk>/', LessonDestroyAPIView.as_view(), name='lesson_delete'),
               ] + router.urls

@@ -1,5 +1,5 @@
 from rest_framework import viewsets, generics
-from .models import Course
+from .models import Course, Lesson
 from .serializers import CourseSerializer, LessonSerializer
 
 class CourseViewSet(viewsets.ModelViewSet):
@@ -11,15 +11,15 @@ class LessonCreateAPIView(generics.CreateAPIView):
 
 class LessonListAPIView(generics.ListAPIView):
     serializer_class = LessonSerializer
-    queryset = Course.objects.all()
+    queryset = Lesson.objects.all()
 
 class LessonRetrieveAPIView(generics.RetrieveAPIView):
     serializer_class = LessonSerializer
-    queryset = Course.objects.all()
+    queryset = Lesson.objects.all()
 
 class LessonUpdateAPIView(generics.UpdateAPIView):
     serializer_class = LessonSerializer
-    queryset = Course.objects.all()
+    queryset = Lesson.objects.all()
 
-class DestroyUpdateAPIView(generics.DestroyAPIView):
-    queryset = Course.objects.all()
+class LessonDestroyAPIView(generics.DestroyAPIView):
+    queryset = Lesson.objects.all()
